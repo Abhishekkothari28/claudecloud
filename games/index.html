@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pocket Party</title>
+<meta name="claude:search" content="A collection of five original party games for one shared screen and up to four players on one keyboard or touchscreen: a cloud kart racer, a pill dodgeball brawler, an eyeglasses word-impostor game, a co-op physics carry game and a seek-and-find race. Soft, glossy cartoon characters made from everyday objects, bright pastel colours. Couch co-op, local multiplayer, game night.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap">
@@ -122,7 +123,10 @@ const games=[
    desc:"The classic yes-or-no guessing game. Guess the computer's word, stump it with yours, or play with friends.",tags:["1–8 players","Guessing"],root:true},
 ];
 const grid=document.getElementById('grid');
-grid.innerHTML=games.map(g=>`<a class="card" href="${g.root?g.slug:g.slug+'/index.html'}">
+// Inside the claude.ai viewer (an iframe) the repo's root 21 Questions page isn't beside the hub, so link its artifact instead.
+const embedded=window.self!==window.top;
+const href=g=>g.root?(embedded?'https://claude.ai/artifact/2efDpq8JaTd5AEokroND1z':g.slug):g.slug+'/index.html';
+grid.innerHTML=games.map(g=>`<a class="card" href="${href(g)}">
   <div class="art" style="background:${g.bg}">${shapes[g.shape](g.c[0],g.c[1])}</div>
   <div class="body"><h2>${g.title}</h2><p>${g.desc}</p><div class="meta">${g.tags.map((t,i)=>`<span class="pill ${i?'alt':''}">${t}</span>`).join('')}</div></div></a>`).join('');
 
